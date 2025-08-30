@@ -25,12 +25,13 @@ args = "discord-bot"
 name = "Discord Bot"
 author = "agent"
 
+[workflows.workflow.metadata]
+outputType = "webview"
+
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npm install discord.js dotenv && node index.js"
-
-[workflows.workflow.metadata]
-outputType = "console"
+args = "npm install discord.js dotenv node-cron express && node index.js"
+waitForPort = 5000
 
 [[workflows.workflow]]
 name = "discord-bot"
@@ -39,3 +40,7 @@ author = "agent"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "npm install discord.js dotenv && echo \"Dependencies installed successfully\""
+
+[[ports]]
+localPort = 5000
+externalPort = 80
