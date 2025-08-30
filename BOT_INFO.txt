@@ -1,0 +1,52 @@
+ECHOHEART DISCORD BOT - COMMUNITY HOSTING REQUEST
+
+Bot Name: Echoheart
+Type: Emotional Support Discord Bot
+Commands: 18 total (13 member commands + 5 admin commands)
+Features: Web dashboard, uptime monitoring, journal system
+
+WHAT THE BOT DOES:
+- Provides emotional support through affirmations and virtual hugs
+- Offers inspirational poems and positive messages
+- Has morning/night greeting routines
+- Admin tools for server management
+- Web dashboard for monitoring bot status
+- Built-in uptime endpoints for monitoring
+
+TECHNICAL SPECS:
+- Language: Node.js (v16.11.0+)
+- Dependencies: discord.js, express, dotenv, node-cron
+- Resource Usage: ~100-200MB RAM, minimal CPU
+- Storage: ~50MB + growing journal file
+- Ports: 5000 (web dashboard)
+
+FILES INCLUDED:
+✓ All source code (commands, events, handlers)
+✓ Web dashboard (HTML, CSS, JavaScript)
+✓ Configuration files
+✓ Setup instructions (HOSTING_SETUP.md)
+✓ Environment template (.env.example)
+
+REQUIREMENTS FROM HOSTING PROVIDER:
+- Discord bot token (I can provide this)
+- Node.js hosting capability
+- Port 5000 access for dashboard
+- ~512MB RAM allocation
+- Linux/Windows server
+
+BOT IS:
+✅ Safe (no external API calls, text-only)
+✅ Well-documented and commented
+✅ Community-friendly
+✅ Open source ready
+✅ Non-commercial/personal use
+
+WHAT I NEED:
+- Free hosting for personal Discord server
+- 24/7 uptime preferred but not required
+- Basic technical support if issues arise
+
+CONTACT:
+Discord: IsahDavies (or however you prefer contact)
+
+Thank you for considering hosting my bot! 🤖💖
