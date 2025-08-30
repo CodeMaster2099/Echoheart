@@ -1,8 +1,19 @@
+const { SlashCommandBuilder } = require('discord.js');
+
 module.exports = {
+  // Slash command data
+  data: new SlashCommandBuilder()
+    .setName('goodmorning')
+    .setDescription('Receive a gentle morning message'),
+  
+  // Message command properties
   name: '!goodmorning',
   description: 'Send a gentle morning message',
   usage: '!goodmorning',
-  execute(message) {
+  
+  async execute(messageOrInteraction, args) {
+    // Handle both slash commands and message commands
+    const isSlashCommand = messageOrInteraction.isChatInputCommand && messageOrInteraction.isChatInputCommand();
     const greetings = [
       '🌞 Good morning, love. Today is yours to shape.',
       '☕ Rise gently. Echoheart is here with warmth.',
@@ -10,6 +21,11 @@ module.exports = {
       '🕊️ Morning light touches your soul—Echoheart smiles with you.'
     ];
     const reply = greetings[Math.floor(Math.random() * greetings.length)];
-    message.reply(reply);
+    
+    if (isSlashCommand) {
+      await messageOrInteraction.reply(reply);
+    } else {
+      messageOrInteraction.reply(reply);
+    }
   }
 };
