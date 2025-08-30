@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echoheart Bot Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                    <h1>Echoheart Dashboard</h1>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot online" id="statusDot"></div>
+                    <span id="statusText">Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-main">
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="serverCount">0</h3>
+                        <p>Servers</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="userCount">0</h3>
+                        <p>Users</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="commandCount">18</h3>
+                        <p>Commands</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="uptimeDisplay">0h 0m</h3>
+                        <p>Uptime</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configuration Panel -->
+            <section class="config-panel">
+                <h2><i class="fas fa-cogs"></i> Bot Configuration</h2>
+                
+                <div class="config-grid">
+                    <!-- Bot Settings -->
+                    <div class="config-section">
+                        <h3>Bot Settings</h3>
+                        <form id="botSettingsForm">
+                            <div class="form-group">
+                                <label for="botStatus">Bot Status:</label>
+                                <select id="botStatus" name="status">
+                                    <option value="online">Online</option>
+                                    <option value="idle">Idle</option>
+                                    <option value="dnd">Do Not Disturb</option>
+                                    <option value="invisible">Invisible</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="botActivity">Activity Text:</label>
+                                <input type="text" id="botActivity" name="activity" placeholder="Listening to your commands" maxlength="128">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="activityType">Activity Type:</label>
+                                <select id="activityType" name="activityType">
+                                    <option value="0">Playing</option>
+                                    <option value="1">Streaming</option>
+                                    <option value="2">Listening</option>
+                                    <option value="3">Watching</option>
+                                    <option value="5">Competing</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Settings
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Command Management -->
+                    <div class="config-section">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="restartBot()">
+                                <i class="fas fa-refresh"></i> Restart Bot
+                            </button>
+                            
+                            <button class="btn btn-info" onclick="clearLogs()">
+                                <i class="fas fa-trash"></i> Clear Logs
+                            </button>
+                            
+                            <button class="btn btn-warning" onclick="testConnection()">
+                                <i class="fas fa-plug"></i> Test Connection
+                            </button>
+                            
+                            <button class="btn btn-secondary" onclick="exportData()">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Commands List -->
+            <section class="commands-section">
+                <h2><i class="fas fa-list"></i> Available Commands</h2>
+                <div class="commands-grid">
+                    <div class="command-category">
+                        <h3>Member Commands</h3>
+                        <div class="command-list">
+                            <div class="command-item">
+                                <span class="command-name">/you</span>
+                                <span class="command-desc">Personal affirmations</span>
+                            </div>
+                            <div class="command-item">
+                                <span class="command-name">/poem</span>
+                                <span class="command-desc">Inspirational poems</span>
+                            </div>
+                            <div class="command-item">
+                                <span class="command-name">/hug</span>
+                                <span class="command-desc">Virtual hugs</span>
+                            </div>
+                            <div class="command-item">
+                                <span class="command-name">/gift</span>
+                                <span class="command-desc">Surprise messages</span>
+                            </div>
+                            <div class="command-item">
+                                <span class="command-name">/echo</span>
+                                <span class="command-desc">Repeat messages</span>
+                            </div>
+                            <div class="command-item">
+                                <span class="command-name">/journal</span>
+                                <span class="command-desc">Save memories</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="command-category">
+                        <h3>Admin Commands</h3>
+                        <div class="command-list">
+                            <div class="command-item">
+                                <span class="command-name">/announce</span>
+                                <span class="command-desc">Send announcements</span>
+                            </div>
+                            <div class="command-item">
+                                <span class="command-name">/clear</span>
+                                <span class="command-desc">Delete messages</span>
+                            </div>
+                            <div class="command-item">
+                                <span class="command-name">/mute</span>
+                                <span class="command-desc">Mute users</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="activity-section">
+                <h2><i class="fas fa-history"></i> Recent Activity</h2>
+                <div class="activity-log" id="activityLog">
+                    <div class="activity-item">
+                        <span class="timestamp">Just now</span>
+                        <span class="activity-text">Bot started successfully</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="timestamp">2 min ago</span>
+                        <span class="activity-text">Connected to Discord</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="timestamp">5 min ago</span>
+                        <span class="activity-text">Loaded 18 commands</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
